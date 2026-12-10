@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence with exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= \\prod_{j\\ge 1}\\bigl(1+(e^x-1)^j\\bigr).\n$$",
+      "id": "egf-product",
+      "lean_fragment": "noncomputable def oeisA305550 (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) *\n    PowerSeries.coeff n\n      (∏' j : ℕ, ((1 : PowerSeries ℚ) + (PowerSeries.exp ℚ - 1) ^ (j + 1)))).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is taken in $\\mathbb{Q}[[x]]$. Each degree uses finitely many factors because $e^x-1$ has zero constant term. The coefficients $a(n)$ are obtained by multiplying the ordinary coefficient of $x^n$ by $n!$. The sequence starts at $a(0)=1$.",
+      "id": "coefficient-and-indexing",
+      "lean_fragment": "noncomputable def oeisA305550 (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) *\n    PowerSeries.coeff n\n      (∏' j : ℕ, ((1 : PowerSeries ℚ) + (PowerSeries.exp ℚ - 1) ^ (j + 1)))).num",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, prove that $a(n)$ modulo $m$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function. Equivalently, for each $m\\ge 1$ there is an index $N\\ge 0$ such that",
+      "id": "positive-modulus-and-tail",
+      "lean_fragment": "∀ m : ℕ, 0 < m → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}\n\\qquad\\text{for every } n\\ge N.\n$$",
+      "id": "totient-shift-congruence",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (oeisA305550 (n + Nat.totient m) : ZMod m) = (oeisA305550 n : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the offset-zero sequence by its exponential generating function and expresses the totient shift as equality in ZMod for every index in the tail.",
+      "credit": "Ilya Gutkovskiy created OEIS A305550 in 2018. Peter Bala posed the conjecture on July 8, 2022. The cited TrureTuring formalization proves the congruence from index m.",
+      "motivation": "Bala’s observation about residues of the distinct-part product asks whether Euler’s totient controls eventual periods for every positive modulus.",
+      "statement": "Let $a(n)$ be the integer sequence with exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= \\prod_{j\\ge 1}\\bigl(1+(e^x-1)^j\\bigr).\n$$\nFor every positive integer $m$, prove that $a(n)$ modulo $m$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function. Equivalently, for each $m\\ge 1$ there is an index $N\\ge 0$ such that\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}\n\\qquad\\text{for every } n\\ge N.\n$$",
+      "title": "Bala’s totient-period conjecture for OEIS A305550"
+    },
+    "zh": {
+      "contribution": "Lean 由指数生成函数固定从零开始的 A305550 数列，并把尾部的欧拉函数平移写成 ZMod 中的等式。",
+      "credit": "Ilya Gutkovskiy 于 2018 年创建 OEIS A305550 条目。Peter Bala 于 2022 年 7 月 8 日提出猜想。引用的 TrureTuring 形式化证明从模数所对应的下标起成立。",
+      "motivation": "Bala 从不同部件拆分乘积所定义的数列出发，提出任意正模数下的最终周期是否受欧拉函数控制。",
+      "statement": "设整数数列 $a(n)$ 的指数生成函数为\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= \\prod_{j\\ge 1}\\bigl(1+(e^x-1)^j\\bigr).\n$$\n证明对每个正整数 $m$，将 $a(n)$ 模 $m$ 约化所得的数列最终是周期的，且有一个整除 $\\varphi(m)$ 的正周期，其中 $\\varphi$ 是欧拉函数。等价地，对每个 $m\\ge 1$，存在下标 $N\\ge 0$，使得\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}\n\\qquad\\text{对所有 } n\\ge N.\n$$",
+      "title": "Bala 关于 OEIS A305550 的欧拉函数周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100702-BCD9-BalaA305550TotientPeriod",
+  "review_scope": {
+    "boundary_cases": "The original offset starts at zero and the product has constant coefficient one. A threshold of zero is allowed. Modulus one has just one residue class.",
+    "correspondence": {
+      "conclusion": "For every index in the tail, adding the totient of the modulus preserves the residue class of the sequence term.",
+      "correspondence": "Iterating a positive period dividing the totient gives the totient shift. The totient is positive at positive moduli and can serve as the period in the reverse direction.",
+      "definitions": "The exponential generating function is the product over positive powers of exp(x) − 1. Lean indexes those powers by j + 1 and rescales each ordinary coefficient by its factorial.",
+      "hypotheses": "Each modulus is a positive integer. The index ranges over all natural numbers at least the threshold chosen for that modulus.",
+      "reviewer": "site-review-Ibj7f5RjNQXszfae8d7WO4bWGTD1rzbf0TzEcHn_RKs",
+      "scope": "This target captures the fixed-sequence conjecture in the first paragraph of the comment. The second paragraph concerns arbitrary integral power series and has its own question coordinate.",
+      "source_statement": "The first conjecture in Peter Bala’s July 8, 2022 OEIS A305550 comment asks for an eventual period dividing the totient for every positive modulus."
+    },
+    "dependencies": "The frozen target imports Mathlib for rational power series, coefficientwise products, factorial, Nat.totient and ZMod. The fixed generating equation and period theorem support the solution wrapper.",
+    "domains": "Indices n and N and the positive modulus m are natural numbers. The product is a rational formal power series and the sequence terms are integers cast into ZMod m.",
+    "nonvacuity": "Each natural index has a defined sequence term. Positive moduli include one and two. Each threshold is itself in the tail.",
+    "preparer": "site-publication-fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
+    "reviewer": "site-review-Ibj7f5RjNQXszfae8d7WO4bWGTD1rzbf0TzEcHn_RKs",
+    "source_sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab",
+    "target_digest": "c88ffdd1f95430c7fbd80a17d58ff9901b2bad8e22621addd9af1682fb6d6e25"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A305550, COMMENTS (%C), first conjecture in Peter Bala’s comment dated July 8, 2022, beginning “Conjecture: Let k be a positive integer.” The entry title gives the product and OFFSET (%O) gives the indexing.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in his July 8, 2022 comment. The TrureTuring team’s pinned formalization identifies the integer sequence with the defining product and proves that the totient shift is a period from index m for every positive modulus m.",
+    "revision": "fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
+    "sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab"
+  },
+  "source_digest": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab",
+  "sources": {
+    "README.md": {
+      "sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped PowerSeries.WithPiTopology\n\n/-- The integer exponential generating function coefficient of OEIS A305550. -/\nnoncomputable def oeisA305550 (n : ℕ) : ℤ :=\n  ((n.factorial : ℚ) *\n    PowerSeries.coeff n\n      (∏' j : ℕ, ((1 : PowerSeries ℚ) + (PowerSeries.exp ℚ - 1) ^ (j + 1)))).num\n\n/-- Euler's totient gives a period modulo each positive modulus from some index onward. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (oeisA305550 (n + Nat.totient m) : ZMod m) = (oeisA305550 n : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "c88ffdd1f95430c7fbd80a17d58ff9901b2bad8e22621addd9af1682fb6d6e25"
+  },
+  "target_id": "proposition"
+}

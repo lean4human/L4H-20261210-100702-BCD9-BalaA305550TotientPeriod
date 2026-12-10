@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent-one factor is included. All factors have constant term one, giving the term one at index zero.",
+      "clause": "egf-product",
+      "conclusion": "The exponential generating function prescribes the ordinary coefficient a(n)/n! for each n, which determines the sequence uniquely.",
+      "definitions": "PowerSeries.exp ℚ is the formal exponential. A natural j in the Lean product gives the corresponding positive exponent j + 1.",
+      "dependencies": "Mathlib provides coefficientwise infinite products. The pinned generating_equation identifies this product with the exponential generating function of the upstream integer sequence.",
+      "hypotheses": "The generating function defines a single sequence independently of the modulus used in the period conjecture.",
+      "nonvacuity": "For any fixed degree d, factors with exponent greater than d are congruent to one through degree d, so the coefficient is defined.",
+      "quantifiers": "The sum describes every index n ≥ 0, and the product includes one factor for each integer exponent j ≥ 1.",
+      "scope_and_credit": "The defining product appears in Ilya Gutkovskiy’s OEIS A305550 entry title. Peter Bala’s signed comment poses the period conjecture for that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the constant coefficient and the factorial are both one, in agreement with the OEIS offset and first listed term.",
+      "clause": "coefficient-and-indexing",
+      "conclusion": "The pinned generating equation identifies each factorial-scaled coefficient with an integer cast into ℚ, so the numerator gives that integer exactly.",
+      "definitions": "PowerSeries.coeff n gives the ordinary coefficient of x to degree n. The definition multiplies it by n! before taking the rational numerator.",
+      "dependencies": "The pinned generating_equation and the coefficient rule for PowerSeries.mk give the required equality after factorial cancellation. Rat.num_intCast recovers the integer.",
+      "hypotheses": "The powers are formed over the rationals from exp(x) − 1 with zero constant term, so degrees through n depend on finitely many positive exponents.",
+      "nonvacuity": "Each degree has a coefficient, and all natural factorials are nonzero in ℚ, so the exponential coefficient convention defines every term.",
+      "quantifiers": "The coefficient convention applies to every natural index from zero, including the constant coefficient of the generating series.",
+      "scope_and_credit": "The original formula and offset come from A305550. TrureTuring supplies the formal identification of the offset-zero integer coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is included. The threshold may be zero and the first tested index may be the threshold itself.",
+      "clause": "positive-modulus-and-tail",
+      "conclusion": "For each allowed modulus the proposition requires a single threshold that works for all subsequent indices of the sequence.",
+      "definitions": "Eventually periodic means the residue property holds throughout the tail beginning at N.",
+      "dependencies": "Natural-number order expresses the quantifiers. The pinned proof supplies N = m as a particular witness.",
+      "hypotheses": "Positivity applies to the modulus. The condition N ≤ n restricts tested indices after choosing the threshold.",
+      "nonvacuity": "Positive moduli exist, and each natural threshold gives a nonempty tail containing the threshold and every larger index.",
+      "quantifiers": "Lean quantifies over every natural m with 0 < m, then a natural N for that m, then every natural n with N ≤ n.",
+      "scope_and_credit": "The existential threshold comes from Bala’s wording “eventually periodic.” The bound N = m is supplied by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the totient is one and the residue ring has one element, so the equality holds at every permitted index.",
+      "clause": "totient-shift-congruence",
+      "conclusion": "A positive period d dividing φ(m) yields the φ(m) shift by repeated shifts of length d. Conversely the positive shift φ(m) can itself serve as d.",
+      "definitions": "Nat.totient m implements Euler’s totient, labeled A000010 in the comment. Integer casts into ZMod m identify the two residue classes.",
+      "dependencies": "The Lean formulation uses Nat.totient and the integer cast into ZMod. The pinned theorem provides the same equality at all n ≥ m.",
+      "hypotheses": "The modulus is positive and n is at least N, so the totient is positive and further forward shifts stay in the tail.",
+      "nonvacuity": "Every positive modulus has a positive totient, and both indices of the equality belong to the natural numbers for each n in the tail.",
+      "quantifiers": "For each positive modulus the same totient shift preserves the residue at every index in the selected tail.",
+      "scope_and_credit": "The period-divisibility claim is Bala’s first conjecture. TrureTuring provides the modulus witness and the proof of the congruence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ad89a1a6534050ca76899635a21b741a2d42f02ae539010cd27fdecc515a8826",
+  "repository": "lean4human/L4H-20261210-100702-BCD9-BalaA305550TotientPeriod",
+  "reviewer_operation": "site-review-Ibj7f5RjNQXszfae8d7WO4bWGTD1rzbf0TzEcHn_RKs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the title product, its exponential coefficient convention, offset zero, positive-modulus quantification, and the eventual period claim in the first paragraph of Bala’s OEIS A305550 comment. Iterating a positive divisor period yields the totient shift, and that positive shift can itself serve as the period. The four audit rows connect these obligations to literal frozen Lean fragments. The example modulo 16 illustrates this same conjecture. The second paragraph asks about arbitrary integral power series under its own question coordinate.",
+  "source_digest": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab",
+  "target_id": "proposition"
+}
