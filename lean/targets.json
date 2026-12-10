@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100702-BCD9-BalaA305550TotientPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence with exponential generating function\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= \\prod_{j\\ge 1}\\bigl(1+(e^x-1)^j\\bigr).\n$$\nFor every positive integer $m$, prove that $a(n)$ modulo $m$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function. Equivalently, for each $m\\ge 1$ there is an index $N\\ge 0$ such that\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}\n\\qquad\\text{for every } n\\ge N.\n$$",
+          "title": "Bala’s totient-period conjecture for OEIS A305550",
+          "value": "Euler’s totient gives a bound on the eventual period of the coefficients of the distinct-part product modulo every positive integer."
+        },
+        "zh": {
+          "statement": "设整数数列 $a(n)$ 的指数生成函数为\n$$\n\\sum_{n\\ge 0} a(n)\\frac{x^n}{n!}\n= \\prod_{j\\ge 1}\\bigl(1+(e^x-1)^j\\bigr).\n$$\n证明对每个正整数 $m$，将 $a(n)$ 模 $m$ 约化所得的数列最终是周期的，且有一个整除 $\\varphi(m)$ 的正周期，其中 $\\varphi$ 是欧拉函数。等价地，对每个 $m\\ge 1$，存在下标 $N\\ge 0$，使得\n$$\na(n+\\varphi(m))\\equiv a(n)\\pmod{m}\n\\qquad\\text{对所有 } n\\ge N.\n$$",
+          "title": "Bala 关于 OEIS A305550 的欧拉函数周期猜想",
+          "value": "欧拉函数为不同部分拆分乘积所定义的系数数列给出任意正模数下的最终周期界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "A305550, COMMENTS (%C), first conjecture in Peter Bala’s comment dated July 8, 2022, beginning “Conjecture: Let k be a positive integer.” The entry title gives the product and OFFSET (%O) gives the indexing.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in his July 8, 2022 comment. The TrureTuring team’s pinned formalization identifies the integer sequence with the defining product and proves that the totient shift is a period from index m for every positive modulus m.",
+        "revision": "fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
+        "sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab"
+      },
+      "state": "preparing",
+      "target_digest": "c88ffdd1f95430c7fbd80a17d58ff9901b2bad8e22621addd9af1682fb6d6e25"
+    }
+  }
 }
