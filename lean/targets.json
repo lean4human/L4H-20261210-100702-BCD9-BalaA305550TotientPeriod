@@ -24,6 +24,30 @@
           "value": "欧拉函数为不同部分拆分乘积所定义的系数数列给出任意正模数下的最终周期界。"
         }
       },
+      "review": {
+        "boundary_cases": "The original offset starts at zero and the product has constant coefficient one. A threshold of zero is allowed. Modulus one has just one residue class.",
+        "correspondence": {
+          "conclusion": "For every index in the tail, adding the totient of the modulus preserves the residue class of the sequence term.",
+          "correspondence": "Iterating a positive period dividing the totient gives the totient shift. The totient is positive at positive moduli and can serve as the period in the reverse direction.",
+          "definitions": "The exponential generating function is the product over positive powers of exp(x) − 1. Lean indexes those powers by j + 1 and rescales each ordinary coefficient by its factorial.",
+          "hypotheses": "Each modulus is a positive integer. The index ranges over all natural numbers at least the threshold chosen for that modulus.",
+          "reviewer": "site-review-Ibj7f5RjNQXszfae8d7WO4bWGTD1rzbf0TzEcHn_RKs",
+          "scope": "This target captures the fixed-sequence conjecture in the first paragraph of the comment. The second paragraph concerns arbitrary integral power series and has its own question coordinate.",
+          "source_statement": "The first conjecture in Peter Bala’s July 8, 2022 OEIS A305550 comment asks for an eventual period dividing the totient for every positive modulus."
+        },
+        "dependencies": "The frozen target imports Mathlib for rational power series, coefficientwise products, factorial, Nat.totient and ZMod. The fixed generating equation and period theorem support the solution wrapper.",
+        "domains": "Indices n and N and the positive modulus m are natural numbers. The product is a rational formal power series and the sequence terms are integers cast into ZMod m.",
+        "evidence": {
+          "audit_sha256": "9713a4d421a134f2de3226e303d489486e5484afe7a4d2b678ee82a3676adc49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad89a1a6534050ca76899635a21b741a2d42f02ae539010cd27fdecc515a8826"
+        },
+        "nonvacuity": "Each natural index has a defined sequence term. Positive moduli include one and two. Each threshold is itself in the tail.",
+        "preparer": "site-publication-fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
+        "reviewer": "site-review-Ibj7f5RjNQXszfae8d7WO4bWGTD1rzbf0TzEcHn_RKs",
+        "source_sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab",
+        "target_digest": "c88ffdd1f95430c7fbd80a17d58ff9901b2bad8e22621addd9af1682fb6d6e25"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "fcb31e55eaf893e6bd5c75dcbb248536604cfc62",
         "sha256": "6656d674576528ed3b77d5d3f76b06e24ce9003da560efb1712001631f7a9dab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c88ffdd1f95430c7fbd80a17d58ff9901b2bad8e22621addd9af1682fb6d6e25"
     }
   }
